@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Asia</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">AirAsia</div>
+        <nav class="nav">
+          <ul class="nav__list">
+            <li><a href="#tours" class="nav__link">Туры</a></li>
+            <li><a href="#about" class="nav__link">О нас</a></li>
+          </ul>
+        </nav>
+        <div class="header__phone">
+          <a href="tel:+78007003030">8 800 700 30 30</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Авторские туры по Азии</h1>
+        <p class="hero__subtitle">Путешествуй ярко и незабываемо</p>
+        <a href="#tours" class="btn">Смотреть туры</a>
+      </div>
+    </section>
+
+    <!-- Горящие туры -->
+<section class="tours animate-on-scroll" id="tours">
+  <div class="container">
+    <h2 class="section-title">Горящие туры 🔥</h2>
+    <div class="tours__list">
+      <div class="tour-card">
+        <img src="img/thailand.jpg" alt="Таиланд" />
+        <div class="tour-card__content">
+          <h3 class="tour-card__title">Таиланд</h3>
+          <p class="tour-card__info">10 дней / от 500$</p>
+          <a href="#" class="btn tour-card__btn">Смотреть</a>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="img/bali.jpg" alt="Бали" />
+        <div class="tour-card__content">
+          <h3 class="tour-card__title">Бали</h3>
+          <p class="tour-card__info">12 дней / от 650$</p>
+          <a href="#" class="btn tour-card__btn">Смотреть</a>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <img src="img/indonesia.jpg" alt="Индонезия" />
+        <div class="tour-card__content">
+          <h3 class="tour-card__title">Индонезия</h3>
+          <p class="tour-card__info">7 дней / от 400$</p>
+          <a href="#" class="btn tour-card__btn">Смотреть</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- О нас -->
+   <section class="about animate-on-scroll" id="about">
+      <div class="container about__container">
+        <div class="about__text">
+          <h2 class="section-title">О нас</h2>
+          <p>
+            Мы организуем туры по Азии с вниманием к деталям. 
+            Это не стандартные путёвки, а авторские путешествия с душой.
+          </p>
+          <p>
+            Наша цель — показать тебе настоящую Азию: традиции, природу и места, о которых знают только местные.
+          </p>
+          <a href="#tours" class="btn">Подробнее</a>
+        </div>
+        <div class="about__image">
+          <img src="img/about.jpg" alt="О нас" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer animate-on-scroll">
+      <div class="container footer__container">
+        <p>&copy; 2025 Air Asia</p>
+        <div class="footer__contacts">
+          <a href="https://wa.me/79999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="tel:+79999999999"><i class="fas fa-phone"></i></a>
+          <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://vk.com/" target="_blank"><i class="fab fa-vk"></i></a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // наблюдаем секции/элементы с классом animate-on-scroll
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  // отдельная обработка карточек — добавим небольшой stagger
+  const cards = document.querySelectorAll('.tour-card');
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.12) + 's';
+    observer.observe(card);
+  });
+});
+</script>
+</body>
+</html>
